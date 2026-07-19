@@ -1,5 +1,6 @@
 package com.frankhakim.qrscannow
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -9,6 +10,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.appcompat.app.AlertDialog
+import androidx.core.net.toUri
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.launch
@@ -34,7 +37,18 @@ class HistoryActivity : AppCompatActivity() {
         edtSearch = findViewById(R.id.edtSearch)
         recycler.layoutManager = LinearLayoutManager(this)
 
-        adapter = HistoryAdapter(mutableListOf())
+        adapter = HistoryAdapter(mutableListOf()) { item ->
+            if (item.text.startsWith("http")) {
+                AlertDialog.Builder(this)
+                    .setTitle("Open Link")
+                    .setMessage(item.text)
+                    .setPositiveButton("Open") { _, _ ->
+                        startActivity(Intent(Intent.ACTION_VIEW, item.text.toUri()))
+                    }
+                    .setNegativeButton("Dismiss", null)
+                    .show()
+            }
+        }
         recycler.adapter = adapter
 
         val swipeHandler = object : ItemTouchHelper.SimpleCallback(

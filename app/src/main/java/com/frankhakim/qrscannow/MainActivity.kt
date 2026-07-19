@@ -56,7 +56,14 @@ class MainActivity : AppCompatActivity() {
                 true
             }
             if (scanned.startsWith("http")) {
-                startActivity(Intent(Intent.ACTION_VIEW, scanned.toUri()))
+                androidx.appcompat.app.AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Open Link")
+                    .setMessage(scanned)
+                    .setPositiveButton("Open") { _, _ ->
+                        startActivity(Intent(Intent.ACTION_VIEW, scanned.toUri()))
+                    }
+                    .setNegativeButton("Dismiss", null)
+                    .show()
             }
         }
     }
@@ -136,7 +143,7 @@ class MainActivity : AppCompatActivity() {
     private fun launchScan() {
         scanLauncher.launch(
             ScanOptions().apply {
-                setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+                setDesiredBarcodeFormats(ScanOptions.ALL_CODE_TYPES)
                 setPrompt(getString(R.string.scan_prompt))
                 setBeepEnabled(true)
                 setOrientationLocked(false)

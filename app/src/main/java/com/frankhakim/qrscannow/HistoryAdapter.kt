@@ -10,7 +10,8 @@ import java.util.Date
 import java.util.Locale
 
 class HistoryAdapter(
-    private var scans: MutableList<ScanEntity>
+    private var scans: MutableList<ScanEntity>,
+    private val onItemClick: (ScanEntity) -> Unit
 ) : RecyclerView.Adapter<HistoryAdapter.ViewHolder>() {
 
     private val dateFormat = SimpleDateFormat("MMM d, yyyy  h:mm a", Locale.getDefault())
@@ -30,6 +31,7 @@ class HistoryAdapter(
         val item = scans[position]
         holder.txtScan.text = item.text
         holder.txtDate.text = dateFormat.format(Date(item.timestamp))
+        holder.itemView.setOnClickListener { onItemClick(item) }
     }
 
     override fun getItemCount() = scans.size
