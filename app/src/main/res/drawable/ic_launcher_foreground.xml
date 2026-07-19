@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- ── Corner brackets ── -->
+    <!-- Top-left -->
+    <path android:fillColor="#FFFFFF" android:pathData="M18,18 L34,18 L34,21 L18,21 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M18,18 L21,18 L21,34 L18,34 Z"/>
+    <!-- Top-right -->
+    <path android:fillColor="#FFFFFF" android:pathData="M74,18 L90,18 L90,21 L74,21 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M87,18 L90,18 L90,34 L87,34 Z"/>
+    <!-- Bottom-left -->
+    <path android:fillColor="#FFFFFF" android:pathData="M18,87 L34,87 L34,90 L18,90 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M18,74 L21,74 L21,90 L18,90 Z"/>
+    <!-- Bottom-right -->
+    <path android:fillColor="#FFFFFF" android:pathData="M74,87 L90,87 L90,90 L74,90 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M87,74 L90,74 L90,90 L87,90 Z"/>
+
+    <!-- ── Finder pattern: Top-Left ── -->
+    <!-- White ring (evenOdd subtracts inner, showing blue background) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M24,24 L46,24 L46,46 L24,46 Z M28,28 L42,28 L42,42 L28,42 Z"/>
+    <!-- White centre -->
+    <path android:fillColor="#FFFFFF" android:pathData="M32,32 L38,32 L38,38 L32,38 Z"/>
+
+    <!-- ── Finder pattern: Top-Right ── -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M62,24 L84,24 L84,46 L62,46 Z M66,28 L80,28 L80,42 L66,42 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M70,32 L76,32 L76,38 L70,38 Z"/>
+
+    <!-- ── Finder pattern: Bottom-Left ── -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M24,62 L46,62 L46,84 L24,84 Z M28,66 L42,66 L42,80 L28,80 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M32,70 L38,70 L38,76 L32,76 Z"/>
+
+    <!-- ── Data modules (bottom-right quadrant) ── -->
+    <path android:fillColor="#FFFFFF" android:pathData="M54,62 L58,62 L58,66 L54,66 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M61,62 L65,62 L65,66 L61,66 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M75,62 L79,62 L79,66 L75,66 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M82,62 L84,62 L84,66 L82,66 Z"/>
+
+    <path android:fillColor="#FFFFFF" android:pathData="M54,69 L58,69 L58,73 L54,73 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M68,69 L72,69 L72,73 L68,73 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M82,69 L84,69 L84,73 L82,73 Z"/>
+
+    <path android:fillColor="#FFFFFF" android:pathData="M61,76 L65,76 L65,80 L61,80 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M75,76 L84,76 L84,80 L75,80 Z"/>
+
+    <path android:fillColor="#FFFFFF" android:pathData="M54,76 L58,76 L58,80 L54,80 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M68,76 L72,76 L72,80 L68,80 Z"/>
+
+    <!-- Data modules above scan line (between finder patterns) -->
+    <path android:fillColor="#FFFFFF" android:pathData="M54,24 L58,24 L58,28 L54,28 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M54,31 L58,31 L58,35 L54,35 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M54,38 L58,38 L58,42 L54,42 Z"/>
+
+    <!-- ── Scan line with cyan glow ── -->
+    <path android:fillColor="#2200E5FF" android:pathData="M18,49 L90,49 L90,59 L18,59 Z"/>
+    <path android:fillColor="#6600E5FF" android:pathData="M18,50.5 L90,50.5 L90,57.5 L18,57.5 Z"/>
+    <path android:fillColor="#CC00FFFF" android:pathData="M18,52.5 L90,52.5 L90,55.5 L18,55.5 Z"/>
+    <path android:fillColor="#FF00FFFF" android:pathData="M18,53.5 L90,53.5 L90,54.5 L18,54.5 Z"/>
+
+</vector>

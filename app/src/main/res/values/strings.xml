@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">QR Scan Now</string>
+    <string name="no_qr_scanned">No QR code scanned</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="camera_permission_denied">Camera permission denied</string>
+    <string name="scan_prompt">Scan a QR code</string>
+    <string name="scan_qr_code">Scan QR Code</string>
+    <string name="qr_result">QR Result</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="history">History</string>
+    <string name="text_to_convert">Text to convert</string>
+    <string name="generate_qr">Generate QR</string>
+    <string name="share_qr">Share QR Image</string>
+    <string name="toggle_dark_mode">Toggle Dark Mode</string>
+    <string name="qr_saved">QR saved to gallery</string>
+    <string name="scan_deleted">Scan deleted</string>
+</resources>

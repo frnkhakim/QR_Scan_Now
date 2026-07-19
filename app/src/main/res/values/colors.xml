@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand -->
+    <color name="brand_blue">#1565C0</color>
+    <color name="brand_blue_dark">#003c8f</color>
+    <color name="brand_blue_light">#1E88E5</color>
+    <color name="brand_cyan">#00B0FF</color>
+
+    <!-- Splash -->
+    <color name="splash_blue">#1565C0</color>
+</resources>
