@@ -1,17 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">QR Scan Now</string>
-    <string name="no_qr_scanned">No QR code scanned</string>
-    <string name="cancelled">Cancelled</string>
+    <string name="app_name">QRScanNow</string>
+    <string name="app_subtitle">Scan &amp; Generate QR Codes</string>
+    <string name="no_qr_scanned">No QR code scanned yet</string>
+    <string name="cancelled">Scan cancelled</string>
     <string name="camera_permission_denied">Camera permission denied</string>
-    <string name="scan_prompt">Scan a QR code</string>
+    <string name="scan_prompt">Point camera at a QR code</string>
     <string name="scan_qr_code">Scan QR Code</string>
     <string name="qr_result">QR Result</string>
     <string name="copied_to_clipboard">Copied to clipboard</string>
-    <string name="history">History</string>
-    <string name="text_to_convert">Text to convert</string>
+    <string name="history">Scan History</string>
+    <string name="text_to_convert">Enter text to generate QR…</string>
     <string name="generate_qr">Generate QR</string>
-    <string name="share_qr">Share QR Image</string>
-    <string name="toggle_dark_mode">Toggle Dark Mode</string>
-    <string name="qr_saved">QR saved to gallery</string>
+    <string name="share_qr">Share QR</string>
+    <string name="toggle_dark_mode">Dark Mode</string>
+    <string name="qr_saved">QR image saved to gallery</string>
     <string name="scan_deleted">Scan deleted</string>
+    <string name="section_scan_result">SCAN RESULT</string>
+    <string name="section_generate">GENERATE QR CODE</string>
+    <string name="section_settings">SETTINGS</string>
+    <string name="search_hint">Search history…</string>
+    <string name="long_press_to_copy">Long-press result to copy</string>
 </resources>

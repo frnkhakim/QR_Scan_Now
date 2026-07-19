@@ -9,8 +9,7 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.provider.MediaStore
-import android.widget.Button
-import android.widget.EditText
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -23,14 +22,21 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import androidmads.library.qrgenearator.QRGContents
 import androidmads.library.qrgenearator.QRGEncoder
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.switchmaterial.SwitchMaterial
+import com.google.android.material.textfield.TextInputEditText
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var btnScan: Button
+    private lateinit var btnScan: MaterialButton
     private lateinit var txtResult: TextView
+    private lateinit var imgQR: ImageView
+    private lateinit var cardQR: MaterialCardView
+    private lateinit var btnShareQR: MaterialButton
     private var generatedBitmap: Bitmap? = null
 
     private val scanLauncher = registerForActivityResult(ScanContract()) { result ->
@@ -66,7 +72,6 @@ class MainActivity : AppCompatActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
 
-        // Restore dark mode preference
         val prefs = getSharedPreferences("settings", MODE_PRIVATE)
         val isDark = prefs.getBoolean("dark_mode", false)
         AppCompatDelegate.setDefaultNightMode(
@@ -78,6 +83,9 @@ class MainActivity : AppCompatActivity() {
 
         btnScan = findViewById(R.id.btnScan)
         txtResult = findViewById(R.id.txtResult)
+        imgQR = findViewById(R.id.imgQR)
+        cardQR = findViewById(R.id.cardQR)
+        btnShareQR = findViewById(R.id.btnShareQR)
 
         // Scan
         btnScan.setOnClickListener {
@@ -88,37 +96,38 @@ class MainActivity : AppCompatActivity() {
         }
 
         // History
-        findViewById<Button>(R.id.btnHistory).setOnClickListener {
+        findViewById<MaterialButton>(R.id.btnHistory).setOnClickListener {
             startActivity(Intent(this, HistoryActivity::class.java))
         }
 
         // QR Generator
-        val edtGenerate = findViewById<EditText>(R.id.edtGenerate)
-        val imgQR = findViewById<ImageView>(R.id.imgQR)
-        val btnGenerate = findViewById<Button>(R.id.btnGenerate)
+        val edtGenerate = findViewById<TextInputEditText>(R.id.edtGenerate)
+        val btnGenerate = findViewById<MaterialButton>(R.id.btnGenerate)
 
         btnGenerate.setOnClickListener {
-            val text = edtGenerate.text.toString()
+            val text = edtGenerate.text.toString().trim()
             if (text.isNotEmpty()) {
                 val encoder = QRGEncoder(text, null, QRGContents.Type.TEXT, 800)
                 val bitmap: Bitmap = encoder.bitmap
                 generatedBitmap = bitmap
                 imgQR.setImageBitmap(bitmap)
+                cardQR.visibility = View.VISIBLE
+                btnShareQR.visibility = View.VISIBLE
             }
         }
 
         // Share / Save QR
-        findViewById<Button>(R.id.btnShareQR).setOnClickListener {
+        btnShareQR.setOnClickListener {
             shareQRImage()
         }
 
-        // Dark mode toggle
-        findViewById<Button>(R.id.btnToggleDarkMode).setOnClickListener {
-            val currentlyDark = prefs.getBoolean("dark_mode", false)
-            val newMode = !currentlyDark
-            prefs.edit().putBoolean("dark_mode", newMode).apply()
+        // Dark mode toggle (SwitchMaterial)
+        val switchDarkMode = findViewById<SwitchMaterial>(R.id.btnToggleDarkMode)
+        switchDarkMode.isChecked = isDark
+        switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
+            prefs.edit().putBoolean("dark_mode", isChecked).apply()
             AppCompatDelegate.setDefaultNightMode(
-                if (newMode) AppCompatDelegate.MODE_NIGHT_YES
+                if (isChecked) AppCompatDelegate.MODE_NIGHT_YES
                 else AppCompatDelegate.MODE_NIGHT_NO
             )
         }
